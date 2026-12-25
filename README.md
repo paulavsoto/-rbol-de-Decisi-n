@@ -31,5 +31,6 @@ pip install -r requirements.txt
 jupyter notebook notebooks/Arbol_Decision.ipynb
 ```
 
+## Autor
 Autor: Paula Venegas Soto
 GitHub: https://github.com/paulavsoto
