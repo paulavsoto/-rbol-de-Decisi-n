@@ -17,9 +17,19 @@ Ejercicio de Machine Learning supervisado basado en el libro *Aprende Machine Le
 5. Modelado con Árbol de Decisión (`entropy`, `class_weight={1:3.5}`, KFold 10).
 
 ## Resultados principales
-- Precisión en entrenamiento: 64.57%
-- *Havana* (Camila Cabello) → Predicción: 1 (83.7%).
-- *Believer* (Imagine Dragons) → Predicción: 0 (88.8%).
+| Medida | Exactitud |
+|---|---|
+| Árbol, datos de entrenamiento | 64,6% |
+| Árbol, validación cruzada (10 particiones) | 63,9% |
+| Referencia: responder siempre "no llega al Nº1" | 77,8% |
+
+El árbol tiene menor exactitud global que la referencia. Esto se relaciona con el desbalance de clases (141 canciones Nº1 frente a 494): se dio más peso a las canciones Nº1 (`class_weight={1:3.5}`) para detectarlas mejor, a costa de más falsas alarmas. La referencia, en cambio, no detecta ninguna.
+
+Ejemplos de predicción:
+- *Havana* (Camila Cabello): predice que llega al Nº1.
+- *Believer* (Imagine Dragons): predice que no llega al Nº1.
+
+**Próximo paso:** medir recall y precisión para la clase Nº1 con datos no usados en el entrenamiento.
 
 ## Estructura
 - `data/artists_billboard_fix3.csv`
